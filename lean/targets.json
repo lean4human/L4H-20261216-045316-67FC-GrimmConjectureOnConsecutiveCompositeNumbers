@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "34d41d5b87210058b7431f0a2ef49686f71921fd30cef9ec964987fd230919b4",
       "source": {
-        "revision": "7bfb5bc841490c2fcd794811051dc280630358ea",
+        "revision": "72e6e2431ea1a56ab369adb99af539f8cc14d64a",
         "path": "README.md",
-        "sha256": "05adf1b54d65f1a8e23f5d770c6084aa719c6d1a1882df5e67013b4968ab4763",
+        "sha256": "36b51bc48858bd1fa7ea42ed5ed28224d39cc7d0912cd00673cd494d2d314b01",
         "authors": [
           "C. A. Grimm"
         ],
