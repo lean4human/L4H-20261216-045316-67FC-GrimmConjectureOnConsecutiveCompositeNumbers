@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero starting parameter would put one in every positive-length block. A zero-length block has an empty injective assignment.",
+      "clause": "en-positive-parameters",
+      "conclusion": "A prime-divisor assignment is required for each eligible pair, so the witness is allowed to depend on both parameters.",
+      "definitions": "Positive integers are represented by natural numbers satisfying the lower bound of one, with the same values and addition.",
+      "dependencies": "This domain comparison uses ordinary natural number arithmetic and the meaning of a positive integer.",
+      "hypotheses": "The lower bounds apply to both parameters. The composite hypothesis applies separately to the ensuing block.",
+      "nonvacuity": "The starting parameter three and length one meet the bounds and produce the composite entry four.",
+      "quantifiers": "The English statement universally quantifies the positive starting parameter and the positive length. The corresponding Lean binders precede the existential witness.",
+      "scope_and_credit": "The fixed book uses a block of consecutive composite numbers. The explicit positivity fits that range and preserves Grimm's conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "起点参数为零时，任何正长度块的首项都是一。零长度时空函数已满足单射及逐项条件。",
+      "clause": "zh-positive-parameters",
+      "conclusion": "每个满足条件的起点和长度都各自允许选取一组素因子，见证可以依赖这两个参数。",
+      "definitions": "两个变量在 Lean 中是带有至少为一下界的自然数，与题面中的正整数具有相同的取值和加法。",
+      "dependencies": "这项比对使用自然数上的顺序和正整数的通常含义，可以直接从两个冻结的量词读出。",
+      "hypotheses": "两个正性下界分别适用于起点参数和长度。每一项为合数是后续的独立前提。",
+      "nonvacuity": "起点参数取三且长度取一得到单元素块四，参数正性与合数假设可以同时成立。",
+      "quantifiers": "中文用对任意一词全称量化起点参数和长度，Lean 在素因子见证之前依次量化这两个参数。",
+      "scope_and_credit": "作者书档以连续合数块陈述格林姆猜想，显式写出正性下界保留了该段提问的范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first zero-based position maps to the integer after the starting parameter. The last maps to the starting parameter plus the length.",
+      "clause": "en-composite-block",
+      "conclusion": "The universally quantified hypothesis is the antecedent for the existence of a simultaneous prime-divisor assignment.",
+      "definitions": "Each indexed value is at least two by positivity. On these values, being nonprime is equivalent to being composite.",
+      "dependencies": "This correspondence depends on the positive starting parameter, the index bound and Mathlib's natural-number primality predicate.",
+      "hypotheses": "The hypothesis checks every member from the integer after the starting parameter through the starting parameter plus the length.",
+      "nonvacuity": "Starting after seven with length two gives eight and nine, and both satisfy the composite hypothesis.",
+      "quantifiers": "The hypothesis quantifies every natural zero-based position below the length. Adding one gives exactly the positions in the printed block.",
+      "scope_and_credit": "The book's consecutive-composite condition applies to the listed terms. Blocks contained inside longer composite runs remain in scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首个 Lean 位置是零，对应起点之后的第一项。末位对应起点参数加上长度。",
+      "clause": "zh-composite-block",
+      "conclusion": "对区间每一项检查合数性后，结论要求为这个区间同时给出一组互异的素因子。",
+      "definitions": "正的起点参数保证每个被检查的整数至少为二，对这些整数而言非素性等价于合数性。",
+      "dependencies": "这项对应依赖起点正性、严格的下标上界和 Mathlib 中自然数素性谓词的通常语义。",
+      "hypotheses": "合数前提覆盖起点之后的全部指定项，前后相邻的区间外整数没有附加条件。",
+      "nonvacuity": "起点参数取七、长度取二时得到八和九，两项均为合数，正长度情形可以满足前提。",
+      "quantifiers": "全部合数对应前提对每个小于长度的自然数位置逐项量化，零基位置加一覆盖原文的全部一基位置。",
+      "scope_and_credit": "书档转述格林姆猜想时要求列出的连续整数均为合数，因此较长合数段中的连续子段也在量化范围内。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The term of smallest possible value from the positive-parameter bounds is two. It is prime and therefore fails the composite hypothesis.",
+      "clause": "en-composite-definition",
+      "conclusion": "The equivalence leaves the hypotheses for the simultaneous prime-divisor conclusion unchanged.",
+      "definitions": "For a natural number greater than one, failure of primality is exactly the composite condition given in the frozen assumptions.",
+      "dependencies": "The comparison uses the usual definition of composites and Mathlib's predicate Nat.Prime on natural numbers.",
+      "hypotheses": "The starting parameter is at least one, and the indexed term adds a nonnegative offset and one. This supplies the lower bound for the definition.",
+      "nonvacuity": "The value four demonstrates that the extra lower bound and the nonprime condition can be satisfied together.",
+      "quantifiers": "The definition applies to every member of every block covered by the two positive-parameter binders.",
+      "scope_and_credit": "The English assumption makes explicit the domain implicit in the 1980 book's reference to consecutive composite numbers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "参数允许的最小被检查整数为二，素性谓词会将其排除在满足前提的区间之外。",
+      "clause": "zh-composite-definition",
+      "conclusion": "按这一定义重写合数前提后，同一批区间需要构造逐项互异的素因子。",
+      "definitions": "冻结中文把合数定义为大于一的非素整数，配合 Lean 的起点下界后与自然数非素性等价。",
+      "dependencies": "这项对应只需自然数加法、起点的正性条件和 Mathlib 对自然数素性的定义。",
+      "hypotheses": "自然数偏移量至少为零，每项还要额外加一，所以起点参数至少为一已保证每项大于一。",
+      "nonvacuity": "四既大于一又具有非素性，因此中文给出的两个定义条件可以在实际区间中同时满足。",
+      "quantifiers": "中文假设中的每一项指向所有正起点和正长度所确定的区间中逐个取到的整数。",
+      "scope_and_credit": "中文假设展开作者书档中连续合数的数学含义，保留 C. A. Grimm 所提命题的适用域。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Injectivity is automatic for a singleton position set, while primality still requires a prime as the assigned value.",
+      "clause": "en-distinct-primes",
+      "conclusion": "The finite position type has one element for each term. Its injective image consists of exactly as many primes as there are terms.",
+      "definitions": "Injectivity means that different positions receive different values. The primality predicate makes those values primes.",
+      "dependencies": "Mathlib's finite position type, function injectivity and natural-number primality supply the three notions used in this excerpt.",
+      "hypotheses": "The witness is required for every positive-length consecutive composite block identified by the antecedent.",
+      "nonvacuity": "The positions of eight and nine can receive the primes two and three, which are distinct.",
+      "quantifiers": "There is one existential function for the whole block. Its primality requirement is universal over the finite set of positions.",
+      "scope_and_credit": "The book explicitly calls for a set of distinct primes indexed by the block positions. The 1976 product count is a weaker assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度为一时单射条件自动满足，该唯一位置仍须得到一个素数作为取值。",
+      "clause": "zh-distinct-primes",
+      "conclusion": "有限类型的位置数等于区间长度，单射给出同样多个两两不同的素数并保留各自位置。",
+      "definitions": "从位置到自然数的单射保证两个不同位置取不同值，逐项素性保证这些值都是素数。",
+      "dependencies": "此项比对使用 Mathlib 中有限位置、自然数素性和函数单射的定义。",
+      "hypotheses": "当正起点和正长度确定的区间满足全为合数的前提时，才要求构造这一见证。",
+      "nonvacuity": "在八和九的区间中可以分别取二和三，两位置的取值均为素数且互异。",
+      "quantifiers": "结论为整个合数块存在量化一个函数，然后对同一个函数在所有有限位置上的取值检查素性。",
+      "scope_and_credit": "作者书档明确写出互异素数并为它们指定位置，乘积至少有同样多个素因子只是该命题的推论。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last finite position coerces to one less than the length and therefore checks divisibility of the last listed term.",
+      "clause": "en-positionwise-divisibility",
+      "conclusion": "The conjunction checks primality and divisibility at every position, with the assigned prime on the divisor side of the relation.",
+      "definitions": "Coercing a finite position to a natural number and adding one converts the zero-based position to the source's one-based index.",
+      "dependencies": "Natural-number divisibility and coercion from the finite type to natural numbers are the operations used in this clause.",
+      "hypotheses": "The prime at a position divides the term at that same position in the composite block under consideration.",
+      "nonvacuity": "For the block of eight and nine, two divides eight and three divides nine at their respective positions.",
+      "quantifiers": "The final universal quantifier runs over every finite position for a single common assignment chosen for the block.",
+      "scope_and_credit": "The book's restatement of Grimm's conjecture places divisibility and the inclusive index bounds together on printed page seventy-one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最后一个有限位置的自然数值比长度少一，再加一检查的正是原文的最后一项。",
+      "clause": "zh-positionwise-divisibility",
+      "conclusion": "Lean 将素性与整除合取，分配的素数在整除符号的除数一侧，区间项在被除数一侧。",
+      "definitions": "有限位置转为自然数后加一，即为原文的一基下标，因而两边所指的区间项相同。",
+      "dependencies": "这里使用有限类型到自然数的强制转换及 Mathlib 中自然数的整除关系。",
+      "hypotheses": "各素因子必须整除本位置的合数。区间范围由前提的起点参数和长度确定。",
+      "nonvacuity": "对八和九分别指定二和三时，二整除八且三整除九，两个整除关系各自落在相应的位置。",
+      "quantifiers": "全称量词遍历同一个见证函数的全部有限位置，对每个位置都要求满足所述整除关系。",
+      "scope_and_credit": "印刷第七十一页转述格林姆猜想的句子同时给出逐项整除关系和包含首尾的下标范围。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "07239f556877df8965d4d6ece3487e97b7a8bcd55407e15f6f5678c6fb45cb0a",
+  "repository": "lean4human/L4H-20261216-045316-67FC-GrimmConjectureOnConsecutiveCompositeNumbers",
+  "reviewer_operation": "site-review-_hyLexUXTqNAFruqYOf7Ic97OwedNSsZ-rH5KvdKrn0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "作者书档印刷第 71 页的格林姆段完整给出连续合数前提、两两不同的素数及逐项整除要求，并引用 Grimm 1969。冻结中英题面保留全称范围和结论，双语假设给出合数定义。自然数正性保证非素性与合数等价，零基有限位置加一得到原书的一基位置，单射落实互异性。取零作为起点参数只会产生前提恒假的正长度块，取零作为长度则已有空函数见证。随后的素数间隔推论和短区间结果分别作为背景核对。1976 年续篇陈述整个乘积的素因子数，2006 年论文验证有限起点范围内的所有长度。七条引文的定位和成果范围与登记一致。",
+  "source_digest": "36b51bc48858bd1fa7ea42ed5ed28224d39cc7d0912cd00673cd494d2d314b01",
+  "target_id": "proposition"
+}

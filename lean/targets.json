@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "34d41d5b87210058b7431f0a2ef49686f71921fd30cef9ec964987fd230919b4",
-      "source": {
-        "revision": "72e6e2431ea1a56ab369adb99af539f8cc14d64a",
-        "path": "README.md",
-        "sha256": "36b51bc48858bd1fa7ea42ed5ed28224d39cc7d0912cd00673cd494d2d314b01",
-        "authors": [
-          "C. A. Grimm"
-        ],
-        "locator": "Grimm (1969), pp. 1126–1128, as stated in the paragraph beginning “It was conjectured by Grimm” in Erdős and Graham (1980), printed p. 71, PDF page 67.",
-        "prior_credit": "Grimm proposed the conjecture. Grimm, Erdős and Selfridge, and Ramachandra, Shorey and Tijdeman proved progressively larger sufficient short-block ranges. Laishram and Shorey verified a finite starting range for every length."
-      },
       "reading": {
         "en": {
           "statement": "For every pair of integers $n,k\\ge 1$, if $n+1,\\ldots,n+k$ are all composite, then there exist pairwise distinct primes $p_1,\\ldots,p_k$ such that $p_i\\mid(n+i)$ for every $1\\le i\\le k$.",
@@ -35,7 +23,43 @@
           "title": "格林姆关于连续合数的互异素因子的猜想",
           "value": "形式化明确要求为每个合数同时选取互异的素因子。证明或反例都能回答格林姆关于任意连续合数段的猜想。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "起点参数为零且长度为正时，首项为一，合数假设恒不成立。长度为零时空位置集有空的单射，逐项条件取遍空集。",
+        "correspondence": {
+          "conclusion": "对每个满足条件的区间，存在一个单射，同时为每一位置指定一个素数，且该素数整除该位置的整数。",
+          "correspondence": "把 Lean 的零基位置加一即可得到原书的一基下标，正性保证两种定义域对应，有限类型上的单射等价于所选素数两两不同。",
+          "definitions": "每一项都至少为二，因此自然数的非素性在这里等价于合数。有限位置类型包含恰好与区间长度相同的元素。",
+          "hypotheses": "起点参数和长度是正整数，前提逐项检查从起点后一个整数到起点加区间长度。区间外的两端没有额外条件。",
+          "reviewer": "site-review-_hyLexUXTqNAFruqYOf7Ic97OwedNSsZ-rH5KvdKrn0",
+          "scope": "冻结目标覆盖原书的逐项猜想。素数间隔推论、短区间部分结果以及整个乘积的素因子数结果各有自己的文献范围。",
+          "source_statement": "作者书档 PDF 第 67 张对应印刷第 71 页。以 It was conjectured by Grimm 开头的段落提出对每段连续合数逐项分配两两不同的素因子。"
+        },
+        "dependencies": "目标声明使用 Mathlib 的自然数素性、整除、有限位置和函数单射定义。已发表的短区间结果没有作为目标的假设。",
+        "domains": "自然数的正性限制对应题面中的正整数。前提用小于长度的自然数索引，结论用携带相同上界的有限类型索引。",
+        "evidence": {
+          "audit_sha256": "d5b83c771c949896bb39a83ca4baa17de7480c55f65d14ae4576eecfac49083b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "07239f556877df8965d4d6ece3487e97b7a8bcd55407e15f6f5678c6fb45cb0a"
+        },
+        "nonvacuity": "起点参数取三、长度取一时，首项是四，可指定素因子二。起点参数取七、长度取二时，八和九可分别指定二和三。",
+        "preparer": "site-publication-72e6e2431ea1a56ab369adb99af539f8cc14d64a",
+        "reviewer": "site-review-_hyLexUXTqNAFruqYOf7Ic97OwedNSsZ-rH5KvdKrn0",
+        "source_sha256": "36b51bc48858bd1fa7ea42ed5ed28224d39cc7d0912cd00673cd494d2d314b01",
+        "target_digest": "34d41d5b87210058b7431f0a2ef49686f71921fd30cef9ec964987fd230919b4"
+      },
+      "source": {
+        "authors": [
+          "C. A. Grimm"
+        ],
+        "locator": "Grimm (1969), pp. 1126–1128, as stated in the paragraph beginning “It was conjectured by Grimm” in Erdős and Graham (1980), printed p. 71, PDF page 67.",
+        "path": "README.md",
+        "prior_credit": "Grimm proposed the conjecture. Grimm, Erdős and Selfridge, and Ramachandra, Shorey and Tijdeman proved progressively larger sufficient short-block ranges. Laishram and Shorey verified a finite starting range for every length.",
+        "revision": "72e6e2431ea1a56ab369adb99af539f8cc14d64a",
+        "sha256": "36b51bc48858bd1fa7ea42ed5ed28224d39cc7d0912cd00673cd494d2d314b01"
+      },
+      "state": "ready",
+      "target_digest": "34d41d5b87210058b7431f0a2ef49686f71921fd30cef9ec964987fd230919b4"
     }
   }
 }
