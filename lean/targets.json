@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-045316-67FC-GrimmConjectureOnConsecutiveCompositeNumbers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "34d41d5b87210058b7431f0a2ef49686f71921fd30cef9ec964987fd230919b4",
+      "source": {
+        "revision": "7bfb5bc841490c2fcd794811051dc280630358ea",
+        "path": "README.md",
+        "sha256": "05adf1b54d65f1a8e23f5d770c6084aa719c6d1a1882df5e67013b4968ab4763",
+        "authors": [
+          "C. A. Grimm"
+        ],
+        "locator": "Grimm (1969), pp. 1126–1128, as stated in the paragraph beginning “It was conjectured by Grimm” in Erdős and Graham (1980), printed p. 71, PDF page 67.",
+        "prior_credit": "Grimm proposed the conjecture. Grimm, Erdős and Selfridge, and Ramachandra, Shorey and Tijdeman proved progressively larger sufficient short-block ranges. Laishram and Shorey verified a finite starting range for every length."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $n,k\\ge 1$, if $n+1,\\ldots,n+k$ are all composite, then there exist pairwise distinct primes $p_1,\\ldots,p_k$ such that $p_i\\mid(n+i)$ for every $1\\le i\\le k$.",
+          "title": "Grimm’s conjecture on distinct prime divisors of consecutive composite numbers",
+          "value": "This formulation makes the simultaneous choice of a different prime divisor for each composite explicit. A proof or counterexample would resolve Grimm’s assertion about unrestricted consecutive composite blocks."
+        },
+        "zh": {
+          "statement": "对任意整数 $n,k\\ge 1$，若 $n+1,\\ldots,n+k$ 都是合数，则存在两两不同的素数 $p_1,\\ldots,p_k$，使得对每个 $1\\le i\\le k$ 都有 $p_i\\mid(n+i)$。",
+          "title": "格林姆关于连续合数的互异素因子的猜想",
+          "value": "形式化明确要求为每个合数同时选取互异的素因子。证明或反例都能回答格林姆关于任意连续合数段的猜想。"
+        }
+      }
+    }
+  }
 }
